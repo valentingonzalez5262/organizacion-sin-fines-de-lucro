@@ -2,15 +2,16 @@
 
 session_start();
 
-
 // Crear carrito si no existe
-
-if(!isset($_SESSION["carrito"])){
-
+if (!isset($_SESSION["carrito"])) {
     $_SESSION["carrito"] = [];
-
 }
 
+// Recuperar mensaje de la sesión
+$mensaje = $_SESSION["mensaje"] ?? "";
+
+// Eliminar el mensaje después de recuperarlo
+unset($_SESSION["mensaje"]);
 
 ?>
 
@@ -32,6 +33,13 @@ if(!isset($_SESSION["carrito"])){
 
 <h1>Realizar Donación</h1>
 
+<?php if ($mensaje != ""): ?>
+
+    <div class="mensaje">
+        <?php echo htmlspecialchars($mensaje); ?>
+    </div>
+
+<?php endif; ?>
 
 <form action="guardar_donacion.php" method="POST">
 
